@@ -1,68 +1,68 @@
 import type { Metadata } from "next";
-import { ArrowRight, Camera, ScanSearch, Languages } from "lucide-react";
-import { Cta } from "@/components/sections/Cta";
-import { ButtonLink } from "@/components/ui/Button";
-import { Photo } from "@/components/ui/Photo";
-import { Reveal } from "@/components/ui/Reveal";
-import { Container, Eyebrow, Section } from "@/components/ui/Section";
+import Image from "next/image";
+import { History, ScanSearch, Sprout } from "lucide-react";
+import { Cta, ButtonLink, Eyebrow, FeatureCard, FeatureGrid, SectionHead, Steps, TextLink } from "@/components/Ui";
+import { Reveal } from "@/components/Reveal";
+import { CROPS } from "@/content/crops";
 import { pageMetadata } from "@/lib/metadata";
 import { localePath } from "@/lib/url";
 
 type P = { params: Promise<{ locale: string }> };
-export async function generateMetadata({ params }: P): Promise<Metadata> { return pageMetadata((await params).locale, "home"); }
-
-const steps = [
-  { icon: Camera, title: "Take a photo", body: "Photograph a leaf or plant in natural light." },
-  { icon: ScanSearch, title: "Get an identification", body: "Fasal Dost analyses the image and suggests what the plant is, or what may be affecting it." },
-  { icon: Languages, title: "Read the guidance", body: "Guidance is provided in your language, with clear notes on its limits." },
-];
+export async function generateMetadata({ params }: P): Promise<Metadata> { return { ...pageMetadata((await params).locale, "home"), title: { absolute: "Fasal Dost — Understand your plants" } }; }
 
 export default async function Home({ params }: P) {
   const { locale } = await params;
+  const L = (p: string) => localePath(locale, p);
   return (
     <>
-      <div className="bg-paper pb-16 pt-16 sm:pb-24 sm:pt-28">
-        <Container className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-          <div>
-            <Eyebrow>Plant and plant disease identification</Eyebrow>
-            <Reveal>
-              <h1 className="text-5xl font-bold leading-[1.03] tracking-tight text-ink sm:text-7xl">Know your crop. From a single photo.</h1>
-            </Reveal>
-            <Reveal delay={0.1}><p className="mt-6 max-w-xl text-lg leading-8 text-body sm:text-xl">Fasal Dost helps growers identify plants and possible plant diseases, with clear guidance in their own language and honest notes on what an AI can and cannot tell you.</p></Reveal>
-            <Reveal delay={0.2}>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <ButtonLink href={localePath(locale, "/how-it-works")}>See how it works <ArrowRight aria-hidden className="size-4 rtl:rotate-180" /></ButtonLink>
-                <ButtonLink href={localePath(locale, "/product")} variant="secondary">Product overview</ButtonLink>
-              </div>
-            </Reveal>
+      <section className="hero"><div className="container hero-grid">
+        <div>
+          <div className="eyebrow hero-enter">PLANT IDENTIFICATION · PLANT HEALTH</div>
+          <h1 className="hero-enter delay">A clearer way to understand your plants.</h1>
+          <p className="hero-copy hero-enter delay">Start with a photograph. Explore what your plant may be showing and understand the next questions to ask.</p>
+          <div className="hero-actions hero-enter delay-2">
+            <ButtonLink href={L("/how-it-works")}>See how it works</ButtonLink>
+            <ButtonLink href={L("/supported-crops")} kind="light">Explore supported crops</ButtonLink>
           </div>
-          <Photo alt="A grower inspecting a crop leaf in the field" width={1200} height={1400} priority sizes="(min-width: 1024px) 45vw, 100vw" />
-        </Container>
-      </div>
-
-      <Section tone="surface">
-        <Eyebrow>How it works</Eyebrow>
-        <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-ink sm:text-4xl">Three simple steps.</h2>
-        <ol className="mt-12 grid gap-10 md:grid-cols-3">
-          {steps.map(({ icon: Icon, title, body }, i) => (
-            <Reveal key={title} delay={i * 0.08}>
-              <li className="list-none"><Icon aria-hidden className="size-7 text-leaf" /><h3 className="mt-5 text-xl font-semibold text-ink">{title}</h3><p className="mt-2 leading-7 text-body">{body}</p></li>
-            </Reveal>
-          ))}
-        </ol>
-      </Section>
-
-      <Section>
-        <div className="grid gap-12 md:grid-cols-2">
-          <div><Eyebrow>Plant identification</Eyebrow><h2 className="text-3xl font-bold tracking-tight text-ink">Find out what you are growing.</h2><p className="mt-4 leading-7 text-body">Identify a plant from a photo and learn more about it.</p><ButtonLink href={localePath(locale, "/plant-identification")} variant="secondary" className="mt-6">Learn more</ButtonLink></div>
-          <div><Eyebrow>Plant disease identification</Eyebrow><h2 className="text-3xl font-bold tracking-tight text-ink">Understand what may be wrong.</h2><p className="mt-4 leading-7 text-body">Get a possible identification of a plant problem, with guidance and clear limits.</p><ButtonLink href={localePath(locale, "/plant-disease-identification")} variant="secondary" className="mt-6">Learn more</ButtonLink></div>
+          <div className="hero-note hero-enter delay-2">Made for people who grow.</div>
         </div>
-      </Section>
+        <div className="hero-image-wrap hero-enter delay">
+          <Image className="hero-image" src="/images/hero-plant-inspection.webp" alt="A grower carefully examining a leaf in a field" width={1536} height={1024} priority sizes="(min-width: 980px) 560px, 100vw" />
+          <div className="image-caption">A closer look can be a useful first step.</div>
+        </div>
+      </div></section>
 
-      <Section tone="surface">
-        <div className="max-w-2xl"><Eyebrow>Honest by design</Eyebrow><h2 className="text-3xl font-bold tracking-tight text-ink">A starting point, not a verdict.</h2><p className="mt-4 text-lg leading-8 text-body">AI results can be wrong. Fasal Dost does not guarantee a diagnosis or a treatment outcome. For serious or spreading problems, ask a local agricultural expert.</p><ButtonLink href={localePath(locale, "/resources/what-ai-can-and-cannot-tell-you")} variant="secondary" className="mt-6">Read about the limits</ButtonLink></div>
-      </Section>
-      <Cta locale={locale} />
+      <section className="section section-muted"><div className="container">
+        <SectionHead eyebrow="A PRACTICAL FIRST STEP" title="When something looks different, start by looking closer." copy="Plant health questions can be difficult to assess from a distance. Fasal Dost begins with the image and helps make the next step clearer." />
+        <FeatureGrid>
+          <FeatureCard icon={<ScanSearch />} title="Identify a plant" copy="Explore possible plant identification from a photograph." href={L("/plant-identification")} />
+          <FeatureCard icon={<Sprout />} title="Explore plant health" copy="Review possible visible disease or health concerns." href={L("/plant-disease-identification")} />
+          <FeatureCard icon={<History />} title="Keep a record" copy="Return to your saved scan history when signed in." href={L("/product")} />
+        </FeatureGrid>
+      </div></section>
+
+      <section className="section"><div className="container">
+        <SectionHead eyebrow="HOW IT WORKS" title="A simple flow, from photo to understanding." copy="The experience is designed to stay focused. You provide an image; Fasal Dost helps you explore what it may show." />
+        <Steps items={[["Take or choose a photo", "Use your camera or select a clear plant image from your gallery."], ["Submit the image", "Review the photo and send it for image analysis."], ["Review the result", "Read the identification or possible plant-health assessment, including uncertainty."], ["Keep your history", "Return to your saved scan and its result later."]]} />
+      </div></section>
+
+      <section className="section section-muted"><div className="container">
+        <SectionHead eyebrow="PLANT COVERAGE" title="Built around the plants people grow." copy="Explore the initial crop picker and its supported options. Coverage can vary by crop, disease and image conditions." />
+        <Reveal><div className="crop-grid">{CROPS.slice(0, 10).map((c, i) => <div className="crop-item" key={c}><span className="crop-symbol" aria-hidden>{String(i + 1).padStart(2, "0")}</span>{c}</div>)}</div></Reveal>
+        <TextLink href={L("/supported-crops")}>Explore all supported crop options</TextLink>
+      </div></section>
+
+      <section className="section"><div className="container two-col">
+        <Reveal><div>
+          <Eyebrow>DESIGNED FOR DIFFERENT GROWING JOURNEYS</Eyebrow>
+          <h2 className="section-title">A useful starting point, wherever you grow.</h2>
+          <p className="large-copy">Fasal Dost is being shaped for growers, plant enthusiasts and agricultural professionals across different regions and languages.</p>
+          <TextLink href={L("/languages")}>Explore language support</TextLink>
+        </div></Reveal>
+        <Image className="editorial-image" src="/images/hero-plant-inspection.webp" alt="Close inspection of a plant leaf by hand" width={1536} height={1024} sizes="(min-width: 760px) 560px, 100vw" style={{ objectPosition: "40% 55%" }} />
+      </div></section>
+
+      <Cta locale={locale} title="Take a closer look." copy="Learn how Fasal Dost approaches plant identification and plant-health assessment." />
     </>
   );
 }

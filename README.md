@@ -36,4 +36,7 @@ Create `src/content/resources/<slug>.mdx`, then register it in `src/lib/resource
 Import the repo in Vercel, set the environment variables, point Cloudflare DNS at Vercel and enable Cloudflare proxy/WAF as appropriate. CI runs on GitHub Actions.
 
 ## Owner approvals needed
-See `docs/OWNER_APPROVALS.md`.
+See `docs/OWNER_APPROVALS.md`. Route map: `docs/ROUTE_MAP.md`. Approved UI/UX pack: `docs/design-pack/`.
+
+## Independence
+No runtime dependency on the Fasal Dost app, mobile clients, backend, database, Redis, auth or storage.

@@ -7,13 +7,13 @@ export default function GlobalNotFound() {
   return (
     <html lang="en" dir="ltr">
       <body>
-        <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6">
-          <p className="text-sm font-semibold uppercase tracking-widest text-leaf">404</p>
-          <h1 className="mt-3 text-4xl font-bold text-ink">Page not found</h1>
-          <p className="mt-4 text-body">The page you requested does not exist or has moved.</p>
+        <main className="notfound"><div className="container" style={{ maxWidth: 560 }}>
+          <div className="eyebrow">404</div>
+          <h1 className="section-title">This page could not be found.</h1>
+          <p className="body-copy">It may have moved, or the address may be incorrect.</p>
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a href="/en" className="mt-8 inline-flex w-fit rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper">Back to home</a>
-        </main>
+          <a href="/en" className="button button-dark" style={{ marginTop: 24 }}>Back to home</a>
+        </div></main>
       </body>
     </html>
   );

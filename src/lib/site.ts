@@ -1,23 +1,29 @@
 export const SITE_NAME = "Fasal Dost";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
-export interface RouteDef { path: string; key: string; label: string; description: string; inNav?: boolean }
+export interface RouteDef {
+  path: string;
+  key: string;
+  label: string;
+  title?: string;
+  description: string;
+  /** Legal placeholders must not be indexed until reviewed text replaces them. */
+  indexable: boolean;
+}
 
 export const ROUTES: RouteDef[] = [
-  { path: "", key: "home", label: "Home", description: "Fasal Dost helps you identify plants and plant diseases from a photo, with clear guidance and honest limits." },
-  { path: "/about", key: "about", label: "About", description: "Who Fasal Dost is, why it exists and how it is built.", inNav: true },
-  { path: "/mission", key: "mission", label: "Mission", description: "The mission behind Fasal Dost: practical plant knowledge for growers, in their language.", inNav: true },
-  { path: "/product", key: "product", label: "Product", description: "An overview of what Fasal Dost does today: plant identification and plant disease identification.", inNav: true },
-  { path: "/how-it-works", key: "how-it-works", label: "How it works", description: "How Fasal Dost turns a plant photo into an identification and guidance.", inNav: true },
-  { path: "/plant-identification", key: "plant-identification", label: "Plant identification", description: "Identify a plant from a photo with Fasal Dost." },
-  { path: "/plant-disease-identification", key: "plant-disease-identification", label: "Plant disease identification", description: "Identify possible plant diseases from a photo, with honest guidance on limits." },
-  { path: "/supported-crops", key: "supported-crops", label: "Supported crops", description: "The crops Fasal Dost supports." },
-  { path: "/supported-languages", key: "supported-languages", label: "Languages", description: "The languages Fasal Dost supports, including right-to-left languages.", inNav: true },
-  { path: "/resources", key: "resources", label: "Resources", description: "Practical guides and notes from the Fasal Dost team.", inNav: true },
-  { path: "/faq", key: "faq", label: "FAQ", description: "Answers to common questions about Fasal Dost.", inNav: true },
-  { path: "/contact", key: "contact", label: "Contact", description: "Contact the Fasal Dost team." },
-  { path: "/privacy", key: "privacy", label: "Privacy Policy", description: "How this website handles your information." },
-  { path: "/terms", key: "terms", label: "Terms of Service", description: "Terms for using this website." },
+  { path: "", key: "home", label: "Home", title: "Understand your plants", description: "Fasal Dost is an image-based plant identification and plant-health product. Start with a photograph and explore what your plant may be showing.", indexable: true },
+  { path: "/about", key: "about", label: "About", title: "About Fasal Dost", description: "What Fasal Dost is, who it is for and the focus of the product today.", indexable: true },
+  { path: "/mission", key: "mission", label: "Our mission", description: "Making useful plant-health understanding easier to reach, with a clear distinction between today's product and long-term vision.", indexable: true },
+  { path: "/product", key: "product", label: "Product", title: "Product overview", description: "One focused experience: plant identification and plant-disease identification from a photograph.", indexable: true },
+  { path: "/how-it-works", key: "how-it-works", label: "How it works", description: "A straightforward journey from photograph to result, with honest notes on uncertainty.", indexable: true },
+  { path: "/plant-identification", key: "plant-identification", label: "Plant identification", description: "How image-based identification can suggest what plant or crop may be shown, and where its limits are.", indexable: true },
+  { path: "/plant-disease-identification", key: "plant-disease-identification", label: "Plant disease identification", description: "Understand possible signs of plant-health problems from an image, and why an AI result is not a confirmed diagnosis.", indexable: true },
+  { path: "/supported-crops", key: "supported-crops", label: "Supported crops", description: "The crops in Fasal Dost's initial crop picker, with a clear note on coverage.", indexable: true },
+  { path: "/languages", key: "languages", label: "Languages", title: "Supported languages", description: "The twelve target languages for Fasal Dost, including right-to-left support for Arabic and Urdu.", indexable: true },
+  { path: "/resources", key: "resources", label: "Resources", description: "Practical information about plant photographs, observations and reading AI-generated assessments.", indexable: true },
+  { path: "/faq", key: "faq", label: "FAQ", title: "Frequently asked questions", description: "Clear answers about scope, image analysis, coverage, privacy and languages.", indexable: true },
+  { path: "/contact", key: "contact", label: "Contact", description: "Send the Fasal Dost team a product question, feedback or general enquiry.", indexable: true },
+  { path: "/privacy-policy", key: "privacy-policy", label: "Privacy Policy", description: "Privacy policy page (legal placeholder pending review).", indexable: false },
+  { path: "/terms", key: "terms", label: "Terms of Service", description: "Terms of service page (legal placeholder pending review).", indexable: false },
 ];
-
-export const SOCIAL_IMAGE = "/images/og-default.png";

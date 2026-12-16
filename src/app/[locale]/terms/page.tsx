@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
-import { Cta } from "@/components/sections/Cta";
-import { Notice } from "@/components/sections/Notice";
-import { PageHero } from "@/components/sections/PageHero";
-import { Section } from "@/components/ui/Section";
+import Image from "next/image";
+import { ScanSearch, Sprout, History, Eye, Layers, MapPin, Search, FlaskConical, ListChecks, ShieldCheck, Languages as LangIcon, Handshake } from "lucide-react";
+import { Cta, ButtonLink, Eyebrow, FeatureCard, FeatureGrid, PageHero, SectionHead, Steps, TextLink, LegalDraft } from "@/components/Ui";
+import { Reveal } from "@/components/Reveal";
 import { pageMetadata } from "@/lib/metadata";
-
+import { localePath } from "@/lib/url";
 type P = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> { return pageMetadata((await params).locale, "terms"); }
-
 export default async function Page({ params }: P) {
   const { locale } = await params;
-  return (
-    <>
-      <PageHero eyebrow="Legal" title="Terms of Service" lead="Terms for using this website." />
-      <Section>
-        <div className="prose-fd">
-<p><em>Last updated: 16 December 2026.</em></p><h2>Use of this website</h2><p>This website provides information about Fasal Dost. You may browse it and contact us through the contact form. Do not misuse the site or attempt to disrupt it.</p><h2>No guarantee</h2><p>Information here is general. Fasal Dost results are AI-generated guidance and are not guaranteed to be accurate, a guaranteed diagnosis or a guaranteed treatment outcome. Consult a qualified agricultural expert for important decisions.</p><h2>Changes</h2><p>We may update these terms. Governing law and legal entity details are pending owner confirmation.</p>
-        </div>
-      </Section>
-      <Cta locale={locale} />
-    </>
-  );
+  return (<>
+    <PageHero locale={locale} eyebrow="TERMS OF SERVICE" crumb="Terms of Service" title="A clear understanding of the website and its information." copy="This page is a legal-content layout template, not approved contractual terms." />
+    <section className="section"><div className="container content-wrap prose">
+      <LegalDraft><strong>NOT FOR PUBLICATION.</strong> Have qualified legal counsel prepare and review terms for the correct operating entity and jurisdictions before launch.</LegalDraft>
+      <h2>Website purpose</h2><p>Describe the marketing website, its informational purpose and any interactive features actually provided.</p>
+      <h2>Information and AI statements</h2><p>Explain that marketing content is general information. Product descriptions must not imply that AI-generated plant assessments are guaranteed, professionally certified or a substitute for local expert advice.</p>
+      <h2>Intellectual property</h2><p>Identify ownership and licensed use of the website, brand assets, editorial content and photography.</p>
+      <h2>Third-party services</h2><p>Document relevant external services and links.</p>
+      <h2>Limitations and governing terms</h2><p>Have counsel determine appropriate liability language, governing law, dispute process and mandatory consumer rights.</p>
+    </div></section>
+  </>);
 }
