@@ -1,0 +1,11 @@
+# Items needing owner approval or input
+- Supported crops list (page shows a pending notice; nothing invented).
+- Licensed/original photography (components render labelled placeholders). Record each in `IMAGE_LICENSES.md`.
+- Default Open Graph image `public/images/og-default.png` (not yet created).
+- Self-hosted font choice and licence verification (system font stack used meanwhile; no Google Fonts).
+- Legal entity name, contact details, governing law; legal review of Privacy Policy and Terms.
+- Contact destination email, sender domain (Resend), Turnstile keys.
+- App store / download links (none shown until real).
+- Production domain.
+- Reviewed translations for the 11 non-English locales.
+- Whether an analytics tool is wanted (none installed; cookie consent not required while none is used).
